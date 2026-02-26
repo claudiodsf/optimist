@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=77", "versioneer[toml]"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optimist"
+dynamic = ["version"]
+authors = [
+    { name = "Claudio Satriano", email = "satriano@ipgp.fr" },
+]
+description = "A short description"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE.txt"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+requires-python = ">=3.9"
+dependencies = []
+
+[project.readme]
+file = "README.md"
+content-type = "text/markdown"
+
+[project.urls]
+Homepage = "http://seismicsource.org"
+
+[project.scripts]
+optimist = "optimist.scripts.optimist:main"
+
+[tool.setuptools]
+include-package-data = true
+platforms = [
+    "OS",
+    "Independent",
+]
+
+[tool.setuptools.packages.find]
+include = [
+    "optimist",
+    "optimist.scripts",
+    "optimist.configobj",
+    "optimist.conf",
+]
+
+[tool.setuptools.package-data]
+"*" = ["LICENSE"]
+"optimist.conf" = ["*.conf"]
+
+[tool.setuptools.dynamic]
+version = {attr = "optimist.__version__"}
+
+[tool.versioneer]
+VCS = "git"
+style = "pep440"
+versionfile_source = "optimist/_version.py"
+versionfile_build = "optimist/_version.py"
+tag_prefix = "v"
+parentdir_prefix = "optimist-"
